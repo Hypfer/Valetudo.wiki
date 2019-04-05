@@ -2,8 +2,8 @@
 This guide will take you through the required steps to install the latest version of valetudo onto your rooted Roborock Vacuum. Please note that these instructions may or may not apply to any other version than the latest version of Valetudo.
 
 **Currently, the following devices are supported:**
-* Xiaomi Vacuum Gen1
-* Roborock Vacuum Gen2 S50/S51/S55
+* Xiaomi Vacuum Gen1 - FW v11_003468 recommended
+* Roborock Vacuum Gen2 S50/S51/S55 - FW v11_001748 recommended
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
@@ -52,9 +52,151 @@ Per default, the generated keys will be created in `~/.ssh`.
 If you choose to create the keys in another location, remember your chosen location for later.
 
 ## Image Building
-ImageBuilder isn't updated yet and neither is valetudo so I can't say much here.
+### Preparations for building the image
 
-This WIP
+1. Create a new directory for your work
 
+       mkdir rockrobo
+       cd rockrobo
+    
+2. Clone the dustcloud repository (until imagebuilder > 0.1 is available)
+       
+       git clone https://github.com/dgiese/dustcloud.git
+       
+3. Create a valetudo directory
 
+       mkdir valetudo
+       pushd valetudo
+      
+4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases
 
+       wget https://github ...
+       mkdir deployment
+       pushd deployment
+       wget https://github.com/Hypfer/Valetudo/raw/master/deployment/valetudo.conf
+       mkdir etc
+       pushd etc
+       wget https://github.com/Hypfer/Valetudo/raw/master/deployment/etc/hosts
+       wget https://github.com/Hypfer/Valetudo/raw/master/deployment/etc/rc.local
+       popd
+       popd
+       popd
+
+5. Create firmware directory
+
+       mkdir firmware
+       pushd firmware
+       
+6. Download the latest firmware (e.g. v001792)
+
+       wget URL
+
+**URL:**
+
+**Gen1**
+
+`https://cdn.awsbj0.fds.api.mi-img.com/updpkg/[package name]
+https://cdn.awsde0.fds.api.mi-img.com/updpkg/[package name]
+Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg`
+
+**Gen2**
+
+`https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
+https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
+https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
+https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
+Example: https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/v11_001748.fullos.pkg`
+
+7. Download sound package
+
+        wget https://github.com/dgiese/dustcloud/raw/master/devices/xiaomi.vacuum/original-soundpackages/encrypted/english.pkg
+        popd
+
+If you followed the above commands, your `rockrobo` directory structure should now look like this:
+```
+tree -L 2 rockrobo/
+rockrobo/
+├── dustcloud
+│   ├── cloudprotocol.pdf
+│   ├── devices
+│   ├── docker
+│   ├── dummycloud
+│   ├── dustcloud
+│   ├── LICENSE
+│   ├── Pipfile
+│   ├── Pipfile.lock
+│   ├── presentations
+│   └── README.md
+├── firmware
+│   ├── english.pkg
+│   └── v11_001712.pkg
+└── valetudo
+    ├── deployment
+    │   ├── valetudo.conf
+    │   └── etc
+    │       ├── hosts
+    │       └── rc.local
+    └── valetudo
+
+```
+Next, we can create the firmware image.
+
+### Creating the firmware image
+
+To create the firmware image you should run the following commands:
+
+```
+mkdir image
+cd image     
+sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
+     --firmware=../firmware/v11_001712.pkg \
+     --soundfile=../firmware/english.pkg \
+     --public-key=$HOME/.ssh/id_ed25519.pub \
+     --valetudo-path=../valetudo \
+     --disable-firmware-updates \
+     --disable-logs \
+     --ntpserver=fritz.box \
+     --replace-adbd
+```
+Here you need now to remember the location of your generated public ssh-key, `id_ed25519.pub`. If you don't have a public key yet, take a look at the Prerequisites section.
+
+Note that not all options are required. However if your router runs a ntp server you should use it. Also I would recommend to replace adbd so in case something goes really wrong you can still access it via USB.
+
+## Flashing the firmware image
+
+After the successful build of the firmware image, we can tell the robot to download and flash it.
+First, we need to create a virtual environment for it in python. For this the following packages need to be installed:
+
+* python3
+* python3-pip
+* python3-venv
+
+```
+cd ..
+mkdir flasher
+cd flasher
+python3 -m venv venv
+```
+
+and install the required miio python packages:
+
+```
+source venv/bin/activate
+pip3 install wheel
+pip3 install python-miio
+cd ..
+```
+
+Connect to your robots Wi-Fi Access Point and run the following command to aquire your token:
+`mirobo --debug discover --handshake true`
+
+```
+python3 dustcloud/devices/xiaomi.vacuum/firmwarebuilder/flasher.py -a 192.168.8.1 -t XXXXXXXXXXXXXXXX -f image/output/v11_001792.pkg
+```
+
+After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
+
+To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
+
+## Upgrading Valetudo
+If you're upgrading Valetudo to a new version, you don't need to unprovision your robot since you don't need to discover your token via handshake. Just open up Valetudo and use the settings page. Other than that it's basically the same process as the initial installation.
