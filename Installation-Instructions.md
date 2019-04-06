@@ -154,7 +154,6 @@ sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
      --public-key=$HOME/.ssh/id_ed25519.pub \
      --valetudo-path=../valetudo \
      --disable-firmware-updates \
-     --disable-logs \
      --ntpserver=fritz.box \
      --replace-adbd
 ```
