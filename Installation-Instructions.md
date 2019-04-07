@@ -158,6 +158,7 @@ sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
      --replace-adbd
 ```
 Here you need now to remember the location of your generated public ssh-key, `id_ed25519.pub`. If you don't have a public key yet, take a look at the Prerequisites section.
+Please note that you need to replace `v11_001712.pkg` with the filename of the firmware you have downloaded.
 
 Note that not all options are required. However if your router runs a ntp server you should use it. Also I would recommend to replace adbd so in case something goes really wrong you can still access it via USB.
 
