@@ -97,9 +97,12 @@ If you choose to create the keys in another location, remember your chosen locat
 
 **Gen1**
 
-`https://cdn.awsbj0.fds.api.mi-img.com/updpkg/[package name]
+```
+https://cdn.awsbj0.fds.api.mi-img.com/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/updpkg/[package name]
-Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg`
+
+Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg
+```
 
 **Gen2**
 
