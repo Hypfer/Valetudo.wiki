@@ -5,7 +5,7 @@ This guide will take you through the required steps to install the latest versio
 
 **Currently, the following devices are supported:**
 * Xiaomi Vacuum Gen1 - FW v11_003468 recommended
-* Roborock Vacuum Gen2 S50/S51/S55 - FW v11_001748 recommended
+* Roborock Vacuum Gen2 S50/S51/S55 - FW v11_001768 recommended
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
@@ -107,12 +107,7 @@ Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg`
 https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
-Example: https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/v11_001748.fullos.pkg`
-
-7. Download sound package
-
-        wget https://github.com/dgiese/dustcloud/raw/master/devices/xiaomi.vacuum/original-soundpackages/encrypted/english.pkg
-        popd
+Example: https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/v11_001768.fullos.pkg`
 
 If you followed the above commands, your `rockrobo` directory structure should now look like this:
 ```
@@ -130,7 +125,6 @@ rockrobo/
 │   ├── presentations
 │   └── README.md
 ├── firmware
-│   ├── english.pkg
 │   └── v11_001712.pkg
 └── valetudo
     ├── deployment
@@ -151,16 +145,15 @@ To create the firmware image you should run the following commands:
 mkdir image
 cd image     
 sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
-     --firmware=../firmware/v11_001712.pkg \
-     --soundfile=../firmware/english.pkg \
+     --firmware=../firmware/v11_001768.fullos.pkg \
      --public-key=$HOME/.ssh/id_ed25519.pub \
      --valetudo-path=../valetudo \
      --disable-firmware-updates \
-     --ntpserver=fritz.box \
+     --ntpserver=192.168.178.1 \
      --replace-adbd
 ```
 Here you need now to remember the location of your generated public ssh-key, `id_ed25519.pub`. If you don't have a public key yet, take a look at the Prerequisites section.
-Please note that you need to replace `v11_001712.pkg` with the filename of the firmware you have downloaded.
+Please note that you need to replace `v11_001768.pkg` with the filename of the firmware you have downloaded.
 
 Note that not all options are required. However if your router runs a ntp server you should use it. Also I would recommend to replace adbd so in case something goes really wrong you can still access it via USB.
 
