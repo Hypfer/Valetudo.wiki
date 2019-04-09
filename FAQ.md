@@ -4,7 +4,7 @@
 
 Because it's language is set to Chinese!
 
-Edit `/mnt/default/roborock.conf` and change to `language=en`.
+Edit `/mnt/default/roborock.conf` and change `language=prc` to `language=en`.
 
 ## How do I install a different language sound pack?
 
