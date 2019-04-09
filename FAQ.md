@@ -1,5 +1,11 @@
 # Frequently asked questions
 
+## Why does my robot speak Chinese?
+
+Because it's language is set to Chinese!
+
+Edit `/mnt/default/roborock.conf` and change to `language=en`.
+
 ## How do I install a different language sound pack?
 
 The python-miio project offers a commandline tool to communitcate with the robot. This can upload a language pack and install the sound file in your preferred language.
