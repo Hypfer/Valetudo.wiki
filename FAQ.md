@@ -40,7 +40,7 @@ The python-miio project offers a commandline tool to communitcate with the robot
 
 ## Where do I find the log file?
 
-    tail -f /var/log/upstart/valtudo.log
+    tail -f /var/log/upstart/valetudo.log
 
 ## How to cleanup maps before Valetudo version 0.3.0?
 
