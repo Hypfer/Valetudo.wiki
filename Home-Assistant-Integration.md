@@ -19,7 +19,7 @@ nano /mnt/data/valetudo/config.json
     "identifier": "rockrobo",
     "topicPrefix": "valetudo",
     "autoconfPrefix": "homeassistant",
-    "broker_url": "mqtt://hass:hass@192.168.1.22",
+    "broker_url": "mqtt://username:password@192.168.1.22",
     "mapSettings": {
       "drawPath": true,
       "drawCharger": true,
