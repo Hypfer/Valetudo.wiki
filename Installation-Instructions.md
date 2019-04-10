@@ -199,5 +199,16 @@ After the successful transfer of the image to the robot, the robot will start fl
 
 To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
 
+## Home Assistant Integration
+
+To make your Robot talking to your MQTT broker (like Home Assistant), please adapt the config.json file to your needs (MQTT broker address, username and password of the broker) and simply add 
+``` 
+vacuum:
+  - platform: mqtt
+ ``` 
+
+to your Home Assistant configuration.yaml file and you are done! More information to find [here](https://www.home-assistant.io/components/vacuum.mqtt/).
+
+
 ## Upgrading Valetudo
 If you're upgrading Valetudo to a new version, you don't need to unprovision your robot since you don't need to discover your token via handshake. Just open up Valetudo and use the settings page. Other than that it's basically the same process as the initial installation.
