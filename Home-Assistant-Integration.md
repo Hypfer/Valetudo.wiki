@@ -7,10 +7,5 @@ To make your Robot talking to your MQTT broker (like Home Assistant), please ada
 nano /mnt/data/valetudo/config.json
 ```
 
-Then and simply add 
-``` 
-vacuum:
-  - platform: mqtt
- ``` 
 
 to your Home Assistant configuration.yaml file and you are done! More information to find [here](https://www.home-assistant.io/components/vacuum.mqtt/).
