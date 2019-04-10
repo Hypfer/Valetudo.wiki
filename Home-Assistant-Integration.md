@@ -15,11 +15,11 @@ nano /mnt/data/valetudo/config.json
   "spots": [],
   "areas": [],
   "mqtt": {
-    "enabled": true,
+    "enabled": **true**,
     "identifier": "rockrobo",
     "topicPrefix": "valetudo",
     "autoconfPrefix": "homeassistant",
-    "broker_url": "mqtt://username:password@192.168.1.22",
+    "broker_url": "**mqtt://username:password@192.168.1.22**",
     "mapSettings": {
       "drawPath": true,
       "drawCharger": true,
