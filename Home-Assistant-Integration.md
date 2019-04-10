@@ -8,4 +8,29 @@ nano /mnt/data/valetudo/config.json
 ```
 
 
-to your Home Assistant configuration.yaml file and you are done! More information to find [here](https://www.home-assistant.io/components/vacuum.mqtt/).
+### Example config.json file:
+
+```
+{
+  "spots": [],
+  "areas": [],
+  "mqtt": {
+    "enabled": true,
+    "identifier": "rockrobo",
+    "topicPrefix": "valetudo",
+    "autoconfPrefix": "homeassistant",
+    "broker_url": "mqtt://hass:hass@192.168.1.22",
+    "mapSettings": {
+      "drawPath": true,
+      "drawCharger": true,
+      "drawRobot": true,
+      "border": 2,
+      "scale": 4
+    }
+  },
+  "dummycloud": {
+    "spoofedIP": "203.0.113.1",
+    "bindIP": "127.0.0.1"
+  },
+  "map_upload_host": "http://127.0.0.1"
+```
