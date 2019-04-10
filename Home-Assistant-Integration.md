@@ -33,4 +33,5 @@ nano /mnt/data/valetudo/config.json
     "bindIP": "127.0.0.1"
   },
   "map_upload_host": "http://127.0.0.1"
+}
 ```
