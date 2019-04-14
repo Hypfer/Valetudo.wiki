@@ -49,3 +49,7 @@ First stop the watch daemon and then delete the files and start it again.
     stop rrwatchdoge
     rm -rf /mnt/data/rockrobo/rrlog/*
     start rrwatchdoge
+
+## How can I get the token from the robots FileSystem?
+
+`printf $(cat /mnt/data/miio/device.token) | xxd -p`
