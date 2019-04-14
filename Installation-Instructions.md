@@ -194,6 +194,7 @@ Connect to your robots Wi-Fi Access Point and run the following command to aquir
 ```
 python3 dustcloud/devices/xiaomi.vacuum/firmwarebuilder/flasher.py -a 192.168.8.1 -t XXXXXXXXXXXXXXXX -f image/output/v11_001768.fullos.pkg
 ```
+Please note that you need to replace `v11_001768.fullos.pkg` with the filename of the firmware image you have built. If you're upgrading Valetudo to a new version, you need to replace `192.168.8.1` with the robot's current IP address. 
 
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
 
