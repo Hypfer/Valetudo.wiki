@@ -53,3 +53,31 @@ First stop the watch daemon and then delete the files and start it again.
 ## How can I get the token from the robots FileSystem?
 
 `printf $(cat /mnt/data/miio/device.token) | xxd -p`
+
+## How can I add password authentication?
+
+Password authentication isn't directly supported by valetudo, but you can setup a reverse proxy. For nginx you can use the following configuration:
+
+```server {
+    server_name valetudo.org; # put 
+    listen 192.168.178.10:80; # put the IP address of the server here 
+
+    #access_log            /var/log/nginx/foo.access.log;
+    location / {
+      proxy_set_header        Authorization "";
+      auth_basic              "Valetudo"; # This string will be shown at the authentication window
+      auth_basic_user_file    /etc/nginx/basic_auth; # file with user credentials
+      proxy_http_version      1.1;
+      proxy_set_header        X-Real-IP $remote_addr;
+      proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header        X-Forwarded-Proto $scheme;
+      proxy_set_header        Host $host;
+      proxy_set_header        Accept-Encoding "";
+      proxy_set_header        Upgrade $http_upgrade;
+      proxy_set_header        Connection "upgrade";
+      proxy_pass              http://192.168.4.199:80; # the ip address of the robot
+      proxy_read_timeout      90;
+    }
+}
+```
+
