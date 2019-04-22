@@ -12,7 +12,7 @@ The python-miio project offers a commandline tool to communitcate with the robot
 
 1. Download the language pack
 
-   [English](https://github.com/dgiese/dustcloud/raw/master/devices/xiaomi.vacuum/original-soundpackages/encrypted/english.pkg) | [German](https://files.haus-automatisierung.com/deutsch_aws.pkg)
+   [English](https://dustbuilder.xvm.mit.edu/pkg/voice/english.pkg) | [German](https://dustbuilder.xvm.mit.edu/pkg/voice/de.pkg) | [more](https://dustbuilder.xvm.mit.edu/pkg/voice/)
 
 2. Setup python-miio
 
