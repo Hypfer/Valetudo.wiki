@@ -58,7 +58,8 @@ First stop the watch daemon and then delete the files and start it again.
 
 Password authentication isn't directly supported by valetudo, but you can setup a reverse proxy. For nginx you can use the following configuration. You can also use your reverse proxy to add ssl encryption.
 
-```server {
+```
+server {
     server_name valetudo.org; # put your server name here
     listen 192.168.178.10:80; # put the IP address of the server here 
 
