@@ -87,3 +87,6 @@ In default the robot will lose map data after each reboot. To prevent the map re
 
 ## No map displayed
 Since v0.3.0 Valetudo now use the cloud interface and that requires the robot to be provisioned (wifi configured). Therefore, the map will not work in AP mode! Ensure you added your device to your own wifi network.
+
+## What is the "Sensor" consumable?
+The sensors don't wear out, but Xiaomi recommends cleaning them after each 30 hours of vacuuming as they collect dust. This includes four cliff sensors on the bottom and the wall sensor on the side of the robot. Just reset the sensor consumable after cleaning.
