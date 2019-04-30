@@ -83,7 +83,7 @@ server {
 ```
 
 ## How to keep map data after reboot
-In default the robot will lose map data after each reboot. To prevent the map reset, login with SSH to your device and execute the command `mirobo raw-command set_lab_status 1`.
+In default the robot will lose map data after each reboot. To prevent the map reset use the mirobo command line tool (same tool you use for the installation process) and execute `mirobo raw-command set_lab_status 1`.
 
 ## No map displayed
 Since v0.3.0 Valetudo now use the cloud interface and that requires the robot to be provisioned (wifi configured). Therefore, the map will not work in AP mode! Ensure you added your device to your own wifi network.
