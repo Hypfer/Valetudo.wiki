@@ -36,7 +36,7 @@ Basically we're just adding another service to the robots OS. No magic here.
 Since we don't have a license to redistribute modified firmware images, the user has to download the firmware image from the manufacturer and patch it by themselves.
 For this, a Linux based operating system is required, since we need to mount the *ext4 file System image* of the firmware.
 
-Sadly, neither OSX nor WSL (the Windows Subsystem for Linux) contain ext4 drivers so you definitely need some kind of Linux installation. A VM should be sufficient, though.
+Sadly, neither OSX nor WSL (the Windows Subsystem for Linux) contain ext4 drivers so you definitely need some kind of Linux installation. A VM should be sufficient to build the firmware image, though.
 
 ### Dependencies
 There are a few dependencies required for building the image. Please refer to your Linux distributions documentation to find out how to install them.
@@ -170,6 +170,10 @@ Note that not all options are required. However if your router runs a ntp server
 ## Flashing the firmware image
 
 After the successful build of the firmware image, we can tell the robot to download and flash it.
+
+**Using a VM to flash the image might fail with a error like** `ERROR:miio.updater:No request was made..`
+You should than try to flash the image from your Host and not the VM (just copy the firmware image)
+
 First, we need to create a virtual environment for it in python. For this the following packages need to be installed:
 
 * python3
@@ -202,7 +206,14 @@ Please note that you need to replace `v11_001748.fullos.pkg` with the filename o
 
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
 
+## Connect your robot to your Wifi
+
 To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
+After updating the Wifi settings, you need to get the new IP of you should reboot your robot. 
+
+## Open Valetudo
+You need to get the IP of your robot (e.g. from your router) and connect to it using your browser e.g. http://192.168.Y.Z
+
 
 
 
