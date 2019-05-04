@@ -209,7 +209,7 @@ After the successful transfer of the image to the robot, the robot will start fl
 ## Connect your robot to your Wifi
 
 To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
-After updating the Wifi settings, you need to get the new IP of you should reboot your robot. 
+After updating the Wifi settings, you should reboot your robot. 
 
 ## Open Valetudo
 You need to get the IP of your robot (e.g. from your router) and connect to it using your browser e.g. http://192.168.Y.Z
