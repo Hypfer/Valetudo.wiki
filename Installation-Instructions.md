@@ -4,8 +4,12 @@ This guide will take you through the required steps to install the latest versio
 **If you're reusing the folder structure of an old install, don't forget to `git pull` your dustcloud repo to get the latest firmwarebuilder**
 
 **Currently, the following devices are supported:**
-* Xiaomi Vacuum Gen1 - FW v11_003468 recommended
-* Roborock Vacuum Gen2 S50/S51/S55 - FW v11_001748 recommended
+* Xiaomi Vacuum Gen1
+* Roborock Vacuum Gen2 S50/S51/S55
+
+We recommend using the following firmware for the ongoing process (the current firmware on your device doesn't matter)
+* Xiaomi Vacuum Gen1: **FW v11_003468**
+* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001748**
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
