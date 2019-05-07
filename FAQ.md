@@ -4,7 +4,7 @@
 
 Valetudo is the roman name for the greek goddess Hygieia which is the goddess of health, cleanliness and hygiene. Also I'm bad at naming things.
 
-## Is it possible to remove Valetudo from my completely? 
+## Is it possible to remove Valetudo from my robot completely? 
 
 Yes. Simply reset your robot to factory defaults.
 
