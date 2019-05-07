@@ -35,3 +35,11 @@ nano /mnt/data/valetudo/config.json
   "map_upload_host": "http://127.0.0.1"
 }
 ```
+
+In order for this to work, you will also need to enable discovery; for Home Assistant it looks like following:
+```
+mqtt:
+  discovery: true
+  discovery_prefix: homeassistant
+```
+(there is no need to enable vacuum.mqtt, it will be enabled automagically).
