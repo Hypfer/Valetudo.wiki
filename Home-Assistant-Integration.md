@@ -43,3 +43,22 @@ mqtt:
   discovery_prefix: homeassistant
 ```
 (there is no need to enable vacuum.mqtt, it will be enabled automagically).
+
+Example scripts.yaml snippet in Home Assistant for zoned cleaning:
+```
+vacuum_guest_room:
+     alias: "vacuum guest room"
+     sequence:
+       - service: vacuum.send_command
+         data:
+           entity_id: 'vacuum.rockrobo'
+           command: 'zoned_cleanup'
+           params:
+             'zone_ids': ['guest room']
+```
+
+For multiple zones:
+```
+          params:
+             'zone_ids': ["guest room","study room","bed room","living room"]
+```
