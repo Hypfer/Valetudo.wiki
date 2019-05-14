@@ -171,7 +171,7 @@ Note that not all options are required. However if your router runs a ntp server
 
 After the successful build of the firmware image, we can tell the robot to download and flash it.
 
-**Using a VM to flash the image might fail with a error like** `ERROR:miio.updater:No request was made..`
+**Using a VM to flash the image might fail with an error like** `ERROR:miio.updater:No request was made..`
 You should than try to flash the image from your Host and not the VM (just copy the firmware image)
 
 First, we need to create a virtual environment for it in python. For this the following packages need to be installed:
@@ -199,10 +199,13 @@ cd ..
 Connect to your robots Wi-Fi Access Point and run the following command to aquire your token:
 `mirobo --debug discover --handshake true`
 
+If your robot doesn't show up check if you have multiple connected network interfaces. Either disable all other (those not connected to your robots Wi-Fi) or use a VM which you explicitly connect to your hosts Wi-Fi interface.
+
 ```
 mirobo --ip 192.168.8.1 --token XXXXXXXXXXXXXXXX update-firmware image/output/v11_001748.fullos.pkg
 ```
-Please note that you need to replace `v11_001748.fullos.pkg` with the filename of the firmware image you have built. If you're upgrading Valetudo to a new version, you need to replace `192.168.8.1` with the robot's current IP address. 
+
+Please note that you need to replace `v11_001748.fullos.pkg` with the filename of the firmware image you have built. If you're upgrading Valetudo to a new version, you need to replace `192.168.8.1` with the robot's current IP address. Also please keep the distance between your Wi-Fi antenna and your robot as short as possible or the connection might get lost.
 
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
 
