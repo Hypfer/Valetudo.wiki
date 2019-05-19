@@ -9,7 +9,7 @@ This guide will take you through the required steps to install the latest versio
 
 We recommend using the following firmware for the ongoing process (the current firmware on your device doesn't matter)
 * Xiaomi Vacuum Gen1: **FW v11_003468**
-* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001748**
+* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001782**
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
