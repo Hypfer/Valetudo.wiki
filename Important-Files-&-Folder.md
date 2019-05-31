@@ -17,7 +17,7 @@ Status to keep map
 
 `/mnt/data/rockrobo/lab.cfg`
 
-varios map data
+various map data
 
 `mnt/data/rockrobo/user_map0` current map
 
