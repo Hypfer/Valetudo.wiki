@@ -62,3 +62,4 @@ For multiple zones:
           params:
              'zone_ids': ["guest room","study room","bed room","living room"]
 ```
+At the moment you can only send max 5 zones to clean, any more than that will be ignored.
