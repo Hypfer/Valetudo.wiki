@@ -118,7 +118,7 @@ https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
 
-Example: https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/v11_001748.fullos.pkg
+Example: https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/v11_001782.fullos.pkg
 ```
 
 If you followed the above commands, your `rockrobo` directory structure should now look like this:
