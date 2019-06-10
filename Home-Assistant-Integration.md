@@ -63,3 +63,7 @@ For multiple zones:
              'zone_ids': ["guest room","study room","bed room","living room"]
 ```
 At the moment you can only send max 5 zones to clean, any more than that will be ignored.
+
+### PNG map generation
+
+If you on Hass.io and want the map also on your dashboards of Home Assistant, use the [ICantBelieveItsNotValetudo-Addon](https://github.com/Poeschl/Hassio-Addons/tree/master/ICantBelieveItsNotValetudo).
