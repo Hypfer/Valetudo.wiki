@@ -44,7 +44,7 @@ mqtt:
 ```
 (there is no need to enable vacuum.mqtt, it will be enabled automagically).
 
-Example scripts.yaml snippet in Home Assistant for zoned cleaning (will be possible with a release later than Valetudo 0.3.1):
+### Example scripts.yaml snippet in Home Assistant for zoned cleaning:
 ```
 vacuum_guest_room:
      alias: "vacuum guest room"
