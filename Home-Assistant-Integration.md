@@ -64,6 +64,20 @@ For multiple zones:
 ```
 At the moment you can only send max 5 zones to clean, any more than that will be ignored.
 
+### Example scripts.yaml snippet in Home Assistant for moving to a spot:
+(It's basically the same as the zoned cleaning)
+```
+move_vacuum_to_bin_emptying_location:
+     alias: "Move Vacuum to bin emptying location"
+     sequence:
+       - service: vacuum.send_command
+         data:
+           entity_id: 'vacuum.rockrobo'
+           command: 'go_to'
+           params:
+             'spot_id': 'KitchenBin'
+```
+
 ### PNG map generation
 
 If you on Hass.io and want the map also on your dashboards of Home Assistant, use the [ICantBelieveItsNotValetudo-Addon](https://github.com/Poeschl/Hassio-Addons/tree/master/ICantBelieveItsNotValetudo).
