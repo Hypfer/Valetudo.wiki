@@ -1,7 +1,7 @@
 # Troubleshooting
 
 ## Map shows „No Map Data“
-The map is gone or seems to be incorrect. 
+The map wasn’t created till now, is gone or seems to be incorrect. 
 
 Start a full cleaning first to let the robot create the map. 
 
