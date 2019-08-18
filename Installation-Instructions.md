@@ -197,10 +197,10 @@ pip3 install python-miio
 cd ..
 ```
 
-Connect to your robots Wi-Fi Access Point and run the following command to aquire your token:
+Connect to your robot's Wi-Fi Access Point and run the following command to aquire your token:
 `mirobo --debug discover --handshake true`
 
-If your robot doesn't show up check if you have multiple connected network interfaces. Either disable all other (those not connected to your robots Wi-Fi) or use a VM which you explicitly connect to your hosts Wi-Fi interface.
+If your robot doesn't show up check if you have multiple connected network interfaces. Either disable all other (those not connected to your robots Wi-Fi) or use a VM which you explicitly connect to your hosts Wi-Fi interface. Another possibility is an internal firewall blocking it. On RedHat-based Linux systems using Firewalld (CentOS, Fedora, etc.), make sure the firewall zone for your connection to the robot's Wi-Fi Access Point is set to "trusted" instead of "public".
 
 ```
 mirobo --ip 192.168.8.1 --token XXXXXXXXXXXXXXXX update-firmware image/output/v11_001748.fullos.pkg
