@@ -1,7 +1,7 @@
 # Troubleshooting
 
 ## Home
-### State keeps is "loading"
+### State keeps is "loading state ???"
 The msgid is out of sync.
 
 Restart the robot or run this command using ssh:
