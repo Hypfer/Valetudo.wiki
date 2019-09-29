@@ -76,7 +76,7 @@ If you just need a basic Valetudo enabled Firmware image, you can skip the Image
        mkdir valetudo
        pushd valetudo
       
-4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases
+4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases/latest
 
        wget https://github ...
        mkdir deployment
