@@ -151,12 +151,12 @@ Next, we can create the firmware image.
 
 ### Creating the firmware image
 
-To create the firmware image you should run the following commands:
+To create the firmware image you should run the following commands while changing the name of the firmware file (after 'firmware=') to the one you downloaded:
 
 ```
   
 sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
-     --firmware=../firmware/v11_001748.fullos.pkg \
+     --firmware=v11_001748.fullos.pkg \
      --public-key=$HOME/.ssh/id_ed25519.pub \
      --valetudo-path=../valetudo \
      --disable-firmware-updates \
