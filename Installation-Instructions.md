@@ -9,7 +9,7 @@ This guide will take you through the required steps to install the latest versio
 
 We recommend using the following firmware for the ongoing process (the current firmware on your device doesn't matter)
 * Xiaomi Vacuum Gen1: **FW v11_003468**
-* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001782**
+* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001886**
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
@@ -118,7 +118,7 @@ https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
 
-Example: https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/v11_001782.fullos.pkg
+Example: https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/v11_001886.fullos.pkg
 ```
 
 If you followed the above commands, your `rockrobo` directory structure should now look like this:
