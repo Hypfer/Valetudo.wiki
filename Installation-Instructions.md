@@ -113,12 +113,13 @@ Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg
 **Gen2**
 
 ```
+https://dustbuilder.xvm.mit.edu/pkg/s5/[package name]
 https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
 
-Example: https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/v11_001886.fullos.pkg
+Example: https://dustbuilder.xvm.mit.edu/pkg/s5/v11_001886.fullos.pkg
 ```
 
 If you followed the above commands, your `rockrobo` directory structure should now look like this:
@@ -209,7 +210,7 @@ mirobo --ip 192.168.8.1 --token XXXXXXXXXXXXXXXX update-firmware firmware/output
 Please note that you need to replace `v11_001748.fullos.pkg` with the filename of the firmware image you have built. If you're upgrading Valetudo to a new version, you need to replace `192.168.8.1` with the robot's current IP address. Also please keep the distance between your Wi-Fi antenna and your robot as short as possible or the connection might get lost.
 
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
-You should then reboot the Robot either via ssh command reboot or simply by take out of dock an push the ON switch to prevent valetudo stuck on LOADING STATE???
+You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` and typing `reboot` or simply by taking it out of dock an push the ON switch to prevent valetudo stuck on LOADING STATE???
 
 ## Connect your robot to your Wifi
 
