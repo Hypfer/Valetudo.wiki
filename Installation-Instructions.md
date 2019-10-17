@@ -4,12 +4,8 @@ This guide will take you through the required steps to install the latest versio
 **If you're reusing the folder structure of an old install, don't forget to `git pull` your dustcloud repo to get the latest firmwarebuilder**
 
 **Currently, the following devices are supported:**
-* Xiaomi Vacuum Gen1
-* Roborock Vacuum Gen2 S50/S51/S55
-
-We recommend using the following firmware for the ongoing process (the current firmware on your device doesn't matter)
-* Xiaomi Vacuum Gen1: **FW v11_003468**
-* Roborock Vacuum Gen2 S50/S51/S55: **FW v11_001886**
+* Xiaomi Vacuum Gen1 - FW v11_003468 recommended
+* Roborock Vacuum Gen2 S50/S51/S55 - FW v11_001748 recommended
 
 ## Introduction
 Before we get to how it's done lets first take a second and talk about how it even works.
@@ -36,7 +32,7 @@ Basically we're just adding another service to the robots OS. No magic here.
 Since we don't have a license to redistribute modified firmware images, the user has to download the firmware image from the manufacturer and patch it by themselves.
 For this, a Linux based operating system is required, since we need to mount the *ext4 file System image* of the firmware.
 
-Sadly, neither OSX nor WSL (the Windows Subsystem for Linux) contain ext4 drivers so you definitely need some kind of Linux installation. A VM should be sufficient to build the firmware image, though.
+Sadly, neither OSX nor WSL (the Windows Subsystem for Linux) contain ext4 drivers so you definitely need some kind of Linux installation. A VM should be sufficient, though.
 
 ### Dependencies
 There are a few dependencies required for building the image. Please refer to your Linux distributions documentation to find out how to install them.
@@ -58,8 +54,6 @@ Per default, the generated keys will be created in `~/.ssh`.
 If you choose to create the keys in another location, remember your chosen location for later.
 
 ## Image Building
-If you just need a basic Valetudo enabled Firmware image, you can skip the Image Building steps here by using Dennis's Dustbuilder: https://dustbuilder.xvm.mit.edu  
-
 ### Preparations for building the image
 
 1. Create a new directory for your work
@@ -76,7 +70,7 @@ If you just need a basic Valetudo enabled Firmware image, you can skip the Image
        mkdir valetudo
        pushd valetudo
       
-4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases/latest
+4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases
 
        wget https://github ...
        mkdir deployment
@@ -113,13 +107,12 @@ Example: https://cdn.awsbj0.fds.api.mi-img.com/updpkg/v11_003468.fullos.pkg
 **Gen2**
 
 ```
-https://dustbuilder.xvm.mit.edu/pkg/s5/[package name]
 https://cdn.awsbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj2.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/[package name]
 https://cdn.awsde0.fds.api.mi-img.com/rubys/updpkg/[package name]
 
-Example: https://dustbuilder.xvm.mit.edu/pkg/s5/v11_001886.fullos.pkg
+Example: https://cdn.cnbj0.fds.api.mi-img.com/rubys/updpkg/v11_001748.fullos.pkg
 ```
 
 If you followed the above commands, your `rockrobo` directory structure should now look like this:
@@ -152,12 +145,13 @@ Next, we can create the firmware image.
 
 ### Creating the firmware image
 
-To create the firmware image you should run the following commands while changing the name of the firmware file (after 'firmware=') to the one you downloaded:
+To create the firmware image you should run the following commands:
 
 ```
-  
+mkdir image
+cd image     
 sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
-     --firmware=v11_001748.fullos.pkg \
+     --firmware=../firmware/v11_001748.fullos.pkg \
      --public-key=$HOME/.ssh/id_ed25519.pub \
      --valetudo-path=../valetudo \
      --disable-firmware-updates \
@@ -165,17 +159,13 @@ sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
      --replace-adbd
 ```
 Here you need now to remember the location of your generated public ssh-key, `id_ed25519.pub`. If you don't have a public key yet, take a look at the Prerequisites section.
-Please note that you need to replace `v11_001748.pkg` with the filename of the firmware you have downloaded.
+Please note that you need to replace `v11_001768.pkg` with the filename of the firmware you have downloaded.
 
 Note that not all options are required. However if your router runs a ntp server you should use it. Also I would recommend to replace adbd so in case something goes really wrong you can still access it via USB.
 
 ## Flashing the firmware image
 
 After the successful build of the firmware image, we can tell the robot to download and flash it.
-
-**Using a VM to flash the image might fail with an error like** `ERROR:miio.updater:No request was made..`
-You should than try to flash the image from your Host and not the VM (just copy the firmware image)
-
 First, we need to create a virtual environment for it in python. For this the following packages need to be installed:
 
 * python3
@@ -198,28 +188,16 @@ pip3 install python-miio
 cd ..
 ```
 
-Connect to your robot's Wi-Fi Access Point and run the following command to aquire your token:
+Connect to your robots Wi-Fi Access Point and run the following command to aquire your token:
 `mirobo --debug discover --handshake true`
 
-If your robot doesn't show up check if you have multiple connected network interfaces. Either disable all other (those not connected to your robots Wi-Fi) or use a VM which you explicitly connect to your hosts Wi-Fi interface. Another possibility is an internal firewall blocking it. On RedHat-based Linux systems using Firewalld (CentOS, Fedora, etc.), make sure the firewall zone for your connection to the robot's Wi-Fi Access Point is set to "trusted" instead of "public".
-
 ```
-mirobo --ip 192.168.8.1 --token XXXXXXXXXXXXXXXX update-firmware firmware/output/v11_001748.fullos.pkg
+python3 dustcloud/devices/xiaomi.vacuum/firmwarebuilder/flasher.py -a 192.168.8.1 -t XXXXXXXXXXXXXXXX -f image/output/v11_001768.fullos.pkg
 ```
-
-Please note that you need to replace `v11_001748.fullos.pkg` with the filename of the firmware image you have built. If you're upgrading Valetudo to a new version, you need to replace `192.168.8.1` with the robot's current IP address. Also please keep the distance between your Wi-Fi antenna and your robot as short as possible or the connection might get lost.
 
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
-You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` and typing `reboot` or simply by taking it out of dock an push the ON switch to prevent valetudo stuck on LOADING STATE???
-
-## Connect your robot to your Wifi
 
 To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
-After updating the Wifi settings, you should reboot your robot. 
-
-## Open Valetudo
-You need to get the IP of your robot (e.g. from your router) and connect to it using your browser e.g. http://192.168.Y.Z
-
 
 
 
