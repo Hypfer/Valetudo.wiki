@@ -78,7 +78,7 @@ If you just need a basic Valetudo enabled Firmware image, you can skip the Image
       
 4. Download the latest valetudo binary from https://github.com/Hypfer/Valetudo/releases/latest
 
-       wget https://github ...
+       wget https://github.com/Hypfer/Valetudo/releases/latest/download/valetudo
        mkdir deployment
        pushd deployment
        wget https://github.com/Hypfer/Valetudo/raw/master/deployment/valetudo.conf
