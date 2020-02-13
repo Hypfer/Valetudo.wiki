@@ -1,3 +1,5 @@
+PSA: DO NOT UPDATE YOUR GEN2 TO 1910 & GEN1 TO 4004
+
 # Valetudo
 This guide will take you through the required steps to install the latest version of valetudo onto your rooted Roborock Vacuum. Please note that these instructions may or may not apply to any other version than the latest version of Valetudo.
 
@@ -37,6 +39,8 @@ Since we don't have a license to redistribute modified firmware images, the user
 For this, a Linux based operating system is required, since we need to mount the *ext4 file System image* of the firmware.
 
 Sadly, neither OSX nor WSL (the Windows Subsystem for Linux) contain ext4 drivers so you definitely need some kind of Linux installation. A VM should be sufficient to build the firmware image, though.
+
+And you need WiFi hardware in your computer because initially you have to connect directly to the Robot-Hotspot to deploy the firmware.
 
 ### Dependencies
 There are a few dependencies required for building the image. Please refer to your Linux distributions documentation to find out how to install them.
@@ -155,7 +159,7 @@ Next, we can create the firmware image.
 To create the firmware image you should run the following commands while changing the name of the firmware file (after 'firmware=') to the one you downloaded:
 
 ```
-  
+cd firmware  
 sudo ../dustcloud/devices/xiaomi.vacuum/firmwarebuilder/imagebuilder.sh \
      --firmware=v11_001748.fullos.pkg \
      --public-key=$HOME/.ssh/id_ed25519.pub \
