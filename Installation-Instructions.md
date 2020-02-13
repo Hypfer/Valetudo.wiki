@@ -216,6 +216,17 @@ Please note that you need to replace `v11_001748.fullos.pkg` with the filename o
 After the successful transfer of the image to the robot, the robot will start flashing the image. This will take about 5~10 minutes. After the process is done, the robot will state that the update was successful.
 You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` and typing `reboot` or simply by taking it out of dock an push the ON switch to prevent valetudo stuck on LOADING STATE???
 
+### Firmware Installation fails
+#### ... before the download bar appears:
+
+ * Token wrong? Did you initiate a WiFi reset on the robo? Then you have to refetch the token, see above.
+ * Your PC does not know how to route, is more than one network interfaces active? Maybe disable LAN?
+ * Wrong IP addresses? Sorry, that's out of scope. Learn about TCP/IP.
+
+#### ... after the download bar appeared:
+
+ * Did you make an update of the robot firmware via the Xiaomi App? Then go back to original using factory reset: while holding the plug button shortly press the reset button.
+
 ## Connect your robot to your Wifi
 
 To connect the robot to your home Wifi, just connect to http://192.168.8.1 and use Valetudos settings dialog to enter your wifi credentials. Please note that only *WPA2-PSK* is supported.
@@ -223,9 +234,6 @@ After updating the Wifi settings, you should reboot your robot.
 
 ## Open Valetudo
 You need to get the IP of your robot (e.g. from your router) and connect to it using your browser e.g. http://192.168.Y.Z
-
-
-
 
 ## Upgrading Valetudo
 If you're upgrading Valetudo to a new version, you don't need to unprovision your robot since you don't need to discover your token via handshake. Just open up Valetudo and use the settings page. Other than that it's basically the same process as the initial installation.
