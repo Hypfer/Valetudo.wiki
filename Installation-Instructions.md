@@ -219,9 +219,10 @@ You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` a
 ### Firmware Installation fails
 #### ... before the download bar appears:
 
- * Token wrong? Did you initiate a WiFi reset on the robo? Then you have to refetch the token, see above.
+ * Firewall active? - Disable your personal firewall.
+ * Token wrong? - Did you initiate a WiFi reset on the robo? Then you have to refetch the token, see above.
  * Your PC does not know how to route, is more than one network interfaces active? Maybe disable LAN?
- * Wrong IP addresses? Sorry, that's out of scope. Learn about TCP/IP.
+ * Wrong IP address on your WiFi? - Check that DHCP is active on your WiFi device.
 
 #### ... after the download bar appeared:
 
