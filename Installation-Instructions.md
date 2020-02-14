@@ -177,9 +177,6 @@ Note that not all options are required. However if your router runs a ntp server
 
 After the successful build of the firmware image, we can tell the robot to download and flash it.
 
-**Using a VM to flash the image might fail with an error like** `ERROR:miio.updater:No request was made..`
-You should than try to flash the image from your Host and not the VM (just copy the firmware image)
-
 First, we need to create a virtual environment for it in python. For this the following packages need to be installed:
 
 * python3
@@ -220,6 +217,7 @@ You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` a
 #### ... before the download bar appears:
 
  * Firewall active? - Disable your personal firewall.
+ * Using a VM to flash the image? - Try to flash the image from your Host (just copy the firmware image)
  * Token wrong? - Did you initiate a WiFi reset on the robo? Then you have to refetch the token, see above.
  * Your PC does not know how to route, is more than one network interfaces active? Maybe disable LAN?
  * Wrong IP address on your WiFi? - Check that DHCP is active on your WiFi device.
@@ -227,6 +225,7 @@ You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` a
 #### ... after the download bar appeared:
 
  * Did you make an update of the robot firmware via the Xiaomi App? Then go back to original using factory reset: while holding the plug button shortly press the reset button.
+ * Distance between Wifi devices is to big. Try putting the robo near your PC.
 
 ## Connect your robot to your Wifi
 
