@@ -62,7 +62,7 @@ Per default, the generated keys will be created in `~/.ssh`.
 If you choose to create the keys in another location, remember your chosen location for later.
 
 ## Image Building
-If you just need a basic Valetudo enabled Firmware image, you can skip the Image Building steps here by using Dennis's Dustbuilder: https://dustbuilder.xvm.mit.edu/
+If you just need a basic Valetudo enabled Firmware image, you can skip the Image Building steps here by using Dennis's Dustbuilder: https://builder.dontvacuum.me/
 
 ### Preparations for building the image
 
