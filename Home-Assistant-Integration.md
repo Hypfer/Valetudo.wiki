@@ -44,6 +44,20 @@ mqtt:
 ```
 (there is no need to enable vacuum.mqtt, it will be enabled automagically).
 
+### Example commands
+
+Here are some commands you can publish to control the vacuum:
+
+```
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "locate"
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "start"
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "stop"
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "pause"
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "locate"
+mosquitto_pub -h yourserver -t "valetudo/rockrobo/command" -m "return_to_base"
+```
+
+
 ### Example scripts.yaml snippet in Home Assistant for zoned cleaning:
 ```
 vacuum_guest_room:
