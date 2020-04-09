@@ -226,6 +226,7 @@ You should then reboot the Robot either via ssh command `ssh root@192.168.8.1` a
 
  * Did you make an update of the robot firmware via the Xiaomi App? Then go back to original using factory reset: while holding the plug button shortly press the reset button.
  * Distance between Wifi devices is to big. Try putting the robo near your PC.
+ * Battery is lower than 20%. Please Charge. Place the Vacuum in the dock.
 
 ## Connect your robot to your Wifi
 
